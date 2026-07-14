@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HotelEase | Premium Hotel Management System</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <header>
+        <div class="container navbar">
+            <div class="logo">
+                <i class="fa-solid fa-hotel"></i>
+                <h2>HotelEase</h2>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#facilities">Facilities</a></li>
+                    <li><a href="#rooms">Rooms</a></li>
+                    <li><a href="#roomStatusSection">Room Status</a></li>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#reservation">Reservation</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <a href="#reservation" class="btn-primary">Check In</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <div class="hero-text fade">
+                <span class="badge">⭐ Luxury & Smart Hotel System ⭐</span>
+                <h1>Experience Premium <br><span class="text-gradient">Hospitality</span></h1>
+                <p>Hotel modern dengan pelayanan terbaik, kamar nyaman, fasilitas lengkap, dan sistem manajemen check-in online yang terintegrasi secara cepat.</p>
+                <div class="hero-button">
+                    <a href="#rooms" class="btn-primary">Explore Rooms</a>
+                    <a href="#reservation" class="btn-secondary">Book Now</a>
+                </div>
+            </div>
+            <div class="hero-image fade">
+                <img src="images/hotel-banner.jpg" alt="Hotel Ease Luxury Banner" loading="eager" fetchpriority="high" decoding="async">
+            </div>
+        </div>
+    </section>
+
+    <section class="statistics">
+        <div class="container stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon-wrapper"><i class="fa-solid fa-bed"></i></div>
+                <h2>120+</h2>
+                <p>Luxury Rooms</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-wrapper"><i class="fa-solid fa-users"></i></div>
+                <h2>8,500+</h2>
+                <p>Happy Guests</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-wrapper"><i class="fa-solid fa-star"></i></div>
+                <h2>4.9</h2>
+                <p>Customer Rating</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon-wrapper"><i class="fa-solid fa-award"></i></div>
+                <h2>15+</h2>
+                <p>Years Experience</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="facilities" id="facilities">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hotel Facilities</h2>
+                <p>Klik salah satu fasilitas di bawah ini untuk melihat detail informasi dan visualisasinya.</p>
+            </div>
+            <div class="facility-grid">
+                <div class="facility-card" onclick="switchFacilityTab('wifi-slide')"><i class="fa-solid fa-wifi"></i><h3>Free WiFi</h3></div>
+                <div class="facility-card" onclick="switchFacilityTab('pool-slide')"><i class="fa-solid fa-person-swimming"></i><h3>Swimming Pool</h3></div>
+                <div class="facility-card" onclick="switchFacilityTab('gym-slide')"><i class="fa-solid fa-dumbbell"></i><h3>Fitness Center</h3></div>
+                <div class="facility-card" onclick="switchFacilityTab('spa-slide')"><i class="fa-solid fa-spa"></i><h3>Spa & Relax</h3></div>
+                <div class="facility-card" onclick="switchFacilityTab('resto-slide')"><i class="fa-solid fa-utensils"></i><h3>Restaurant</h3></div>
+                <div class="facility-card" onclick="switchFacilityTab('parking-slide')"><i class="fa-solid fa-square-parking"></i><h3>Parking Area</h3></div>
+            </div>
+
+            <div id="facilityDetailsPanel" class="facility-details-panel">
+                <div id="wifi-slide" class="facility-slide-content">
+                    <div class="slide-wrapper">
+                        <div class="slide-text">
+                            <h3><i class="fa-solid fa-wifi text-primary"></i> Konektivitas Ultra Cepat</h3>
+                            <p>Nikmati akses internet nirkabel berkecepatan tinggi hingga 100 Mbps di seluruh area hotel gratis tanpa batas kuota.</p>
+                            <div class="wifi-credential-box">
+                                <p><strong><i class="fa-solid fa-network-wired"></i> SSID:</strong> HotelEase_Premium_5G</p>
+                                <p><strong><i class="fa-solid fa-key"></i> Password:</strong> luxuryease2026</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="pool-slide" class="facility-slide-content">
+                    <div class="slide-wrapper">
+                        <div class="slide-image"><img src="images/fasilitas-pool.jpg" alt="Swimming Pool" loading="lazy" decoding="async"></div>
+                        <div class="slide-text">
+                            <h3><i class="fa-solid fa-person-swimming text-primary"></i> Swimming Pool</h3>
+                            <p>Kolam renang bernuansa oasis tropis dengan kedalaman ramah anak-anak serta area dewasa. Dilengkapi *poolside bar* eksklusif.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="gym-slide" class="facility-slide-content">
+                    <div class="slide-wrapper">
+                        <div class="slide-image"><img src="images/fasilitas-gym.jpg" alt="Fitness Center" loading="lazy" decoding="async"></div>
+                        <div class="slide-text">
+                            <h3><i class="fa-solid fa-dumbbell text-primary"></i> Fitness Center</h3>
+                            <p>Pusat kebugaran modern dengan alat kardio lengkap, *treadmill*, mesin angkat beban statis, dan instruktur bersertifikasi.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="spa-slide" class="facility-slide-content">
+                    <div class="slide-wrapper">
+                        <div class="slide-image"><img src="images/fasilitas-spa.jpg" alt="Spa & Relax" loading="lazy" decoding="async"></div>
+                        <div class="slide-text">
+                            <h3><i class="fa-solid fa-spa text-primary"></i> Spa & Relax</h3>
+                            <p>Kembalikan kesegaran tubuh Anda melalui terapi pijat tradisional bali, sauna relaksasi, serta aromaterapi penenang pikiran.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="resto-slide" class="facility-slide-content">
+                    <div class="slide-wrapper">
+                        <div class="slide-image"><img src="images/fasilitas-restaurant.jpg" alt="Restaurant" loading="lazy" decoding="async"></div>
+                        <div class="slide-text">
+                            <h3><i class="fa-solid fa-utensils text-primary"></i> Restaurant</h3>
+                            <p>Hidangan bintang lima bercita rasa lokal dan internasional yang disajikan langsung oleh koki terbaik kami sepanjang hari.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="parking-slide" class="facility-slide-content">
+                    <div class="slide-wrapper">
+                        <div class="slide-image"><img src="images/fasilitas-parking.jpg" alt="Parking Area" loading="lazy" decoding="async"></div>
+                        <div class="slide-text">
+                            <h3><i class="fa-solid fa-square-parking text-primary"></i> Parking Area</h3>
+                            <p>Fasilitas lahan parkir luas, aman terpantau CCTV 24 Jam, dilengkapi dengan stasiun pengisian kendaraan listrik (EV Charging).</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="rooms" id="rooms">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Rooms</h2>
+                <p>Pilih tipe kamar eksklusif yang dirancang sesuai kebutuhan Anda.</p>
+            </div>
+            <div class="room-grid">
+                <div class="room-card" data-room="Standard Room">
+                    <img src="images/standard.jpg" alt="Standard Room" loading="lazy" decoding="async">
+                    <div class="room-info">
+                        <h3>Standard Room</h3>
+                        <p class="price">Rp450.000 <span>/ malam</span></p>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check"></i> Queen Bed</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Free WiFi & Smart TV</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Complimentary Breakfast</li>
+                        </ul>
+                        <button class="room-btn" onclick="selectRoom('Standard Room')">Book Now</button>
+                    </div>
+                </div>
+                <div class="room-card label-best" data-room="Deluxe Room">
+                    <img src="images/deluxe.jpg" alt="Deluxe Room" loading="lazy" decoding="async">
+                    <div class="room-info">
+                        <h3>Deluxe Room</h3>
+                        <p class="price">Rp850.000 <span>/ malam</span></p>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check"></i> King Bed & Balcony</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Free Netflix Access</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Premium Breakfast Included</li>
+                        </ul>
+                        <button class="room-btn" onclick="selectRoom('Deluxe Room')">Book Now</button>
+                    </div>
+                </div>
+                <div class="room-card" data-room="Suite Room">
+                    <img src="images/suite.jpg" alt="Suite Room" loading="lazy" decoding="async">
+                    <div class="room-info">
+                        <h3>Suite Room</h3>
+                        <p class="price">Rp1.500.000 <span>/ malam</span></p>
+                        <ul>
+                            <li><i class="fa-solid fa-circle-check"></i> Living Room & Private Jacuzzi</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Mini Bar & Espresso Machine</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Beautiful Ocean View</li>
+                        </ul>
+                        <button class="room-btn" onclick="selectRoom('Suite Room')">Book Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="room-status-section" id="roomStatusSection">
+        <div class="container">
+            <div class="section-title">
+                <h2>Status Hunian Kamar</h2>
+                <p>Status ketersediaan nomor kamar secara real-time berdasarkan check-in aktif database.</p>
+            </div>
+            
+            <!-- TOMBOL SLIDE COLLAPSIBLE BARU -->
+            <button type="button" id="statusCollapseBtn" class="status-trigger-btn">
+                <i class="fa-solid fa-eye-slash"></i> <span id="statusBtnText">Tampilkan Status Kamar</span>
+            </button>
+
+            <!-- CONTAINER YANG BISA DI-SLIDE -->
+            <div id="statusCollapsible" class="room-status-collapsible">
+                <div class="room-status-container">
+                    <div class="room-floor">
+                        <h4>Standard Floor (Lantai 1)</h4>
+                        <div class="room-row-status" id="floorStandard"></div>
+                    </div>
+                    <div class="room-floor">
+                        <h4>Deluxe Floor (Lantai 2)</h4>
+                        <div class="room-row-status" id="floorDeluxe"></div>
+                    </div>
+                    <div class="room-floor">
+                        <h4>Suite Floor (Lantai 3)</h4>
+                        <div class="room-row-status" id="floorSuite"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="dashboard" id="dashboard">
+        <div class="container">
+            <div class="section-title">
+                <h2>System Dashboard</h2>
+                <p>Informasi analitik pengelolaan reservasi hotel secara real-time.</p>
+            </div>
+            <div class="dashboard-grid">
+                <div class="dashboard-card card-primary">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    <h3 id="totalReservation">0</h3>
+                    <p>Total Reservasi Aktif</p>
+                </div>
+                <div class="dashboard-card card-success">
+                    <i class="fa-solid fa-user-check"></i>
+                    <h3 id="checkedInToday">0</h3>
+                    <p>Check In Hari Ini</p>
+                </div>
+                <div class="dashboard-card card-warning">
+                    <i class="fa-solid fa-wallet"></i>
+                    <h3 id="totalRevenue">Rp0</h3>
+                    <p>Estimasi Pendapatan</p>
+                </div>
+                <div class="dashboard-card card-info">
+                    <i class="fa-solid fa-door-open"></i>
+                    <h3>120</h3>
+                    <p>Kapasitas Kamar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reservation" id="reservation">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hotel Check In Form</h2>
+                <p>Silakan isi detail data diri dan jadwal menginap tamu di bawah ini. Anda dapat menambahkan beberapa pilihan kamar sekaligus.</p>
+            </div>
+            <div class="form-wrapper">
+                <form id="reservationForm">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-user"></i> Nama Lengkap</label>
+                            <input type="text" id="guestName" placeholder="Masukkan nama sesuai KTP" required>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-id-card"></i> Nomor Identitas (NIK/Passport)</label>
+                            <input type="text" id="identity" placeholder="Contoh: 3201xxxxxxxx" required>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-envelope"></i> Alamat Email</label>
+                            <input type="email" id="email" placeholder="nama@email.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-phone"></i> Nomor Telepon</label>
+                            <input type="text" id="phone" placeholder="Contoh: 081234xxx" required>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-calendar-plus"></i> Tanggal Check In</label>
+                            <input type="date" id="checkin" required>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-calendar-minus"></i> Tanggal Check Out</label>
+                            <input type="date" id="checkout" required>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-users"></i> Jumlah Tamu total</label>
+                            <input type="number" id="guest" min="1" placeholder="Orang" required>
+                        </div>
+                        <div class="input-group">
+                            <label><i class="fa-solid fa-credit-card"></i> Status Pembayaran</label>
+                            <select id="payment" required>
+                                <option value="">-- Pilih Status Pembayaran --</option>
+                                <option value="Belum Bayar">Belum Bayar</option>
+                                <option value="DP">DP (Uang Muka)</option>
+                                <option value="Lunas">Lunas</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group full-width dynamic-rooms-section">
+                            <div class="rooms-header-block">
+                                <label><i class="fa-solid fa-bed"></i> Pengaturan Kamar Tamu</label>
+                                <button type="button" class="btn-add-room" onclick="addRoomSelectionField()"><i class="fa-solid fa-circle-plus"></i> Tambah Kamar</button>
+                            </div>
+                            <div id="dynamicRoomsContainer">
+                                </div>
+                        </div>
+
+                        <div class="input-group full-width">
+                            <label><i class="fa-solid fa-comment-dots"></i> Permintaan Khusus / Catatan Tambahan</label>
+                            <textarea id="note" rows="4" placeholder="Contoh: Kamar tanpa asap rokok, extra bed, dekat lift..."></textarea>
+                        </div>
+                    </div>
+                    
+                    <div id="liveCostWidget" class="cost-widget estimation-hide">
+                        <p>Durasi Menginap: <span id="widgetNights" class="text-bold">0</span> malam</p>
+                        <h4>Total Biaya: <span id="widgetTotalCost" class="text-primary text-bold">Rp0</span></h4>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="submit" class="submit-btn">Check In Sekarang</button>
+                        <button type="button" id="cancelEditBtn" class="cancel-btn hide" onclick="cancelEdit()">Batal Edit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="reservation-list">
+        <div class="container">
+            <div class="section-title">
+                <h2>Database Tamu & Reservasi</h2>
+                <p>Kelola data seluruh reservasi secara real-time (Mendukung Fitur CRUD Ekstensi).</p>
+            </div>
+            <div class="table-action">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="searchReservation" placeholder="Cari berdasarkan nama tamu...">
+                </div>
+                <div class="filter-box">
+                    <i class="fa-solid fa-filter"></i>
+                    <select id="statusFilter">
+                        <option value="all">Semua Status Pembayaran</option>
+                        <option value="Belum Bayar">Belum Bayar</option>
+                        <option value="DP">DP</option>
+                        <option value="Lunas">Lunas</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Lengkap</th>
+                            <th>Kamar & No</th>
+                            <th>Check In</th>
+                            <th>Check Out</th>
+                            <th>Status</th>
+                            <th>Aksi Operasi CRUD</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reservationTable">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-circle-info text-primary"></i> Detail Lengkap Reservasi</h3>
+                <span class="close-modal" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" onclick="closeModal()">Tutup Detail</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hubungi Kami</h2>
+                <p>Layanan Front Office & IT Helpdesk kami siap melayani Anda 24 Jam.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <h3>Alamat Utama</h3>
+                    <p>Jl. Jenderal Sudirman No. 88, Pekanbaru, Riau</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fa-solid fa-phone"></i>
+                    <h3>Telepon / WA</h3>
+                    <p>+62 812-3456-7890</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fa-solid fa-envelope"></i>
+                    <h3>Email Resmi</h3>
+                    <p>support@hotelease.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-desc">
+                <h2>HotelEase</h2>
+                <p>Sistem Management Check In & Database Tamu Hotel berbasis Vanilla Web stack (HTML5, CSS3 Modern Grid/Flexbox, dan JavaScript ES6 Native Control).</p>
+            </div>
+            <div>
+                <h3>Navigasi</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#rooms">Rooms</a></li>
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#reservation">Reservation</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Ikuti Media Sosial</h3>
+                <div class="social">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="#" aria-label="Youtube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2026 HotelEase System. Dikembangkan untuk Tugas Besar UAS Pemrograman Web. All Rights Reserved.
+        </div>
+    </footer>
+
+    <div id="backToTop" title="Kembali ke Atas"><i class="fa-solid fa-arrow-up"></i></div>
+
+    <div id="loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
