@@ -1,7 +1,3 @@
-/*=========================================================================
-    HOTELEASE PREMIUM ENGINE - RE-ARCHITECTED SYSTEM (UPDATED MULTI-ROOM)
-=========================================================================*/
-
 // Element Selection
 const reservationForm = document.getElementById("reservationForm");
 const reservationTable = document.getElementById("reservationTable");
@@ -146,6 +142,7 @@ function removeRoomSelectionField(rowId) {
     }
 }
 
+// Mengupdate Dropdown Nomor Kamar berdasarkan Tipe yang dipilih
 function updateRoomNumberDropdown(dynamicId, preselectedValue = "") {
     const row = document.getElementById(`row-${dynamicId}`);
     const typeVal = row.querySelector('.select-room-type').value;
@@ -362,7 +359,7 @@ function resetForm() {
     liveCostWidget.classList.add("estimation-hide");
 }
 
-// Form Validation and Submission (Create & Update)
+// Form Validation and Submission (Create & Update + Proteksi Tabrakan Jadwal Kamar)
 reservationForm.addEventListener("submit", function (e) {
     e.preventDefault();
 
@@ -392,9 +389,47 @@ reservationForm.addEventListener("submit", function (e) {
     });
 
     if (hasDuplicate) {
-        showToast("Ada nomor kamar yang sama dipilih berulang kali!", "error");
+        showToast("Ada nomor kamar yang sama dipilih berulang kali di form!", "error");
         return;
     }
+
+    // =========================================================================
+    // VALIDASI CORE: CEK BENTROK KAMAR DAN TANGGAL DI DATABASE
+    // =========================================================================
+    let isRoomAlreadyBooked = false;
+    let bookedRoomNumber = "";
+
+    const newIn = new Date(checkinVal);
+    const newOut = new Date(checkoutVal);
+
+    for (let res of reservations) {
+        // Jika sedang mode edit, abaikan data diri kita sendiri yang ada di database agar tidak bentrok
+        if (editId !== null && res.id === editId) continue;
+
+        const existingIn = new Date(res.checkin);
+        const existingOut = new Date(res.checkout);
+
+        // Algoritma mendeteksi tanggal beririsan (Overlap)
+        const isDateOverlap = (newIn < existingOut && newOut > existingIn);
+
+        if (isDateOverlap && res.rooms && Array.isArray(res.rooms)) {
+            for (let room of selectedRoomsArray) {
+                const match = res.rooms.some(r => r.number === room.number);
+                if (match) {
+                    isRoomAlreadyBooked = true;
+                    bookedRoomNumber = room.number;
+                    break;
+                }
+            }
+        }
+        if (isRoomAlreadyBooked) break;
+    }
+
+    if (isRoomAlreadyBooked) {
+        showToast(`Kamar ${bookedRoomNumber} sudah dipesan oleh pelanggan lain pada tanggal tersebut!`, "error");
+        return; // Gagalkan submit data
+    }
+    // =========================================================================
 
     const data = {
         id: editId || Date.now(),
